@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:940px;background:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#0f172a}
+.wrap{padding:28px 32px}
+h1{font-size:24px;font-weight:600;margin-bottom:4px}
+.sub{font-size:14px;color:#475569;margin-bottom:20px}
+.band{display:flex;align-items:center;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;padding:16px 20px;margin-bottom:10px}
+.band .lab{flex:0 0 220px;font-size:18px;font-weight:600}
+.band .det{font-size:15px;color:#334155}
+.band.base{border:2px solid #0d9488;background:#f0fdfa}
+.band.base .lab,.band.base .det{color:#0f766e}
+.tag{display:inline-block;font-size:12px;color:#0f766e;background:#ccfbf1;border-radius:6px;padding:2px 8px;margin-left:8px}
+.note{margin-top:14px;font-size:13px;color:#475569;border-left:3px solid #0d9488;padding-left:12px}
+</style></head><body><div class="wrap">
+<h1>AI Coding 执行规程 · 五层体系</h1>
+<div class="sub">从地基到评估，每层各管一件事</div>
+<div class="band"><div class="lab">L4 执行评估</div><div class="det">完成度 · 遵守度 · 偏离度</div></div>
+<div class="band"><div class="lab">L3 长期资产</div><div class="det">feature-spec（域设计）+ ADR（决策的"为什么"）</div></div>
+<div class="band"><div class="lab">L2 变更流程</div><div class="det">superpowers（计划 / 执行 / TDD）+ openspec（前向 spec）</div></div>
+<div class="band"><div class="lab">L1 常驻上下文</div><div class="det">AGENTS.md：地图 + 行为基线 + 规范指针</div></div>
+<div class="band base"><div class="lab">L0 本地 Harness<span class="tag">地基·最高杠杆</span></div><div class="det">让 AI 能本地自验证：compile → test → smoke</div></div>
+<div class="note">L0 决定 L4：只有 AI 能本地跑验证，"完成度"才从"自报已完成"变成"可客观度量"。</div>
+</div></body></html>

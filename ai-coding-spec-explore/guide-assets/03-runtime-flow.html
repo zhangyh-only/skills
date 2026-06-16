@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1020px;background:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#0f172a}
+.wrap{padding:26px 32px}
+h1{font-size:24px;font-weight:600;margin-bottom:4px}
+.sub{font-size:14px;color:#475569;margin-bottom:18px}
+.ph{display:flex;align-items:center;gap:10px;margin:14px 0 8px}
+.ph .t{font-size:15px;font-weight:600;color:#0f172a}
+.ph .d{font-size:12px;color:#64748b}
+.ph .line{flex:1;height:1px;background:#e2e8f0}
+.step{display:flex;align-items:flex-start;gap:12px;margin-bottom:9px}
+.who{flex:0 0 116px;text-align:center;font-size:12px;font-weight:600;color:#fff;border-radius:8px;padding:8px 4px;line-height:1.2}
+.you{background:#475569}.sp{background:#7c3aed}.hook{background:#0d9488}.end{background:#d97706}
+.txt{flex:1;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;padding:10px 16px;font-size:14.5px;color:#1e293b;line-height:1.5}
+.txt em{font-style:normal;color:#0f766e;font-weight:600}
+.gate{background:#f0fdfa;border-color:#99f6e4}
+</style></head><body><div class="wrap">
+<h1>运行时全流程：设计 → 执行 → 收尾</h1>
+<div class="sub">大改动走全程；小改动跳过①，直接进②执行。紫=superpowers，绿=Hook 自动触发，琥珀=收尾沉淀。</div>
+
+<div class="ph"><span class="t">① 设计</span><span class="d">superpowers 前段 · 人把关（小改动跳过）</span><span class="line"></span></div>
+<div class="step"><div class="who you">你</div><div class="txt">提出需求 / 目标</div></div>
+<div class="step"><div class="who sp">superpowers</div><div class="txt"><em>brainstorm</em>：引导式 Q&A 把需求问清、定边界（澄清歧义，不擅自假设）</div></div>
+<div class="step"><div class="who sp">superpowers</div><div class="txt"><em>write-plan</em>：出计划，验收标准写成<em>可执行</em>断言；需求驱动则 <em>/new-change</em> 起 openspec spec</div></div>
+<div class="step"><div class="who you">你</div><div class="txt">审批计划 / spec（人把关，判断节点）</div></div>
+
+<div class="ph"><span class="t">② 执行</span><span class="d">hook 自动护航</span><span class="line"></span></div>
+<div class="step"><div class="who hook">Hook 自动</div><div class="txt">UserPromptSubmit：自动注入 <em>项目规范全文</em> + <em>进行中的 spec</em> 到上下文</div></div>
+<div class="step"><div class="who sp">superpowers</div><div class="txt"><em>execute-plan</em>：带着规则与计划编码（TDD），一次写对</div></div>
+<div class="step"><div class="who hook">Hook 自动</div><div class="txt gate">PreToolUse：改文件前，命中<em>红线</em>（生成物/密钥/生产配置）就拦</div></div>
+<div class="step"><div class="who hook">Hook 自动</div><div class="txt gate">PostToolUse：改完跑 <em>linter</em>，有违规回灌 → AI 当场修</div></div>
+<div class="step"><div class="who hook">Hook 自动</div><div class="txt gate">Stop：想收工前跑 <em>verify</em>，没通过<em>不让收工</em>（守"完成度"）</div></div>
+
+<div class="ph"><span class="t">③ 收尾沉淀</span><span class="d">评估 + 长期资产</span><span class="line"></span></div>
+<div class="step"><div class="who end">AI</div><div class="txt">完成 + 遵守度 / 偏离度报告（可调 <em>code-reviewer</em> 子 agent 兜语义）</div></div>
+<div class="step"><div class="who end">收尾</div><div class="txt"><em>/archive-change</em> 合并 spec → <em>feature-spec</em> 沉淀域设计 → <em>ADR</em> 记跨域决策</div></div>
+</div></body></html>
