@@ -54,6 +54,9 @@ ai-coding-workflow-setup/                  ← 整个包 = 一个 skill
 mkdir -p ~/.claude/hooks
 cp assets/dotfiles-layer/hooks/*.sh ~/.claude/hooks/
 chmod +x ~/.claude/hooks/*.sh
+# 子 agent（code-reviewer / spec-author）→ ~/.claude/agents（/review 依赖它，勿漏）
+mkdir -p ~/.claude/agents
+cp assets/dotfiles-layer/agents/*.md ~/.claude/agents/
 # 全局个人偏好：不存在才拷，已有则手动合并（勿覆盖）
 [ -f ~/.claude/conventions.md ] || cp assets/dotfiles-layer/conventions.md ~/.claude/conventions.md
 # 合并 hooks 进 ~/.claude/settings.json（幂等、不覆盖既有 permissions/其它 hooks，自动备份 .bak）

@@ -55,7 +55,7 @@
 | detect-source-registry-extensible `[ready]` | 既有规则"探测源"做成可追加数组而非硬编码列举 | 本文件类别 R 的 rule-sources 即此数组 | author-with-user | 新工具只追加一行；探测=遍历该数组 | true |
 | tool-adapter-registry `[ready]` | 工具适配表：每个已装工具如何消费 canonical | detect-env.sh 列 ~/.claude ~/.codex ~/.cursor + which copilot | author-with-user | 见类别 R 各 *-adapter 条目；引擎遍历已装工具逐个适配 | true |
 | installer-self-bootstrap-into-skills `[ready]` | 安装器本体进 skills 同步源并软链，新设备可发现（尊重 cc-switch 写源不直写 ~/.claude/skills） | ls ~/.claude/skills/ai-coding-workflow-setup 与 ~/.cc-switch/skills/同名 皆无→absent | organize-existing | 移入同步源建软链；纳入 dotfiles bootstrap 首步 | false |
-| installer-golden-fixture-test `[declared]` | 安装器自身回归测试：golden 夹具跑全流程+两遍幂等断言 | skill 下有 test/fixtures + run-on-fixture.sh | template-copy | 对空项目/已有.cursorrules/已有AGENTS/多语言 monorepo 夹具断言终态且二次无 diff | true |
+| installer-golden-fixture-test `[declared]` | 安装器自身回归测试：golden 夹具跑全流程+两遍幂等断言 | skill 下有 test/fixtures + run-on-fixture.sh | template-copy | 对空项目/已有.cursorrules/已有AGENTS/多语言 monorepo 夹具断言终态且二次无 diff（注：运行时 hook 链路的确定性评分部分已由 repo 根 `eval-demo.sh` 覆盖；本项余下范围=安装器幂等夹具，仍 declared） | true |
 | backup-retention-and-restore `[ready]` | 带时间戳多层备份+restore；覆盖前 hash 比对 | 有 backups/<ts>/ + restore | template-copy | 写 ~/.claude/backups/<ts>/；覆盖前 hash 比对，有用户改动则提示 | true |
 
 ---
@@ -139,6 +139,8 @@
 | slash-command-archive-change `[ready]` | /archive-change 合并 delta 进 specs 并提示毕业 ADR | ls commands/*.md grep -Ei 'archive' | template-copy | 新增 archive-change.md | true |
 | slash-command-write-adr `[ready]` | /adr 统一模板起 ADR | ls commands/*.md grep -i adr; test -d docs/adr | template-copy | 新增 adr.md + docs/adr 模板 | true |
 | slash-command-feature-spec `[ready]` | /feature-spec 显式触发 feature-spec skill | ls commands/*.md grep -i 'feature-spec' | template-copy | 新增 feature-spec.md 调用 skill | true |
+| slash-command-learn `[ready]` | /learn 把踩坑沉淀成 lesson 并按三级进化（lesson→pattern→晋升）补"越用越聪明"环 | ls commands/*.md grep -i learn | template-copy | 新增 learn.md：捕获进 docs/lessons.md（不注入）；晋升 A 桶进 lint-one、B 桶进 conventions，复用现有机制不加 hook，每级人工确认 | true |
+| slash-command-review `[ready]` | /review 收尾触发 code-reviewer 子 agent 做遵守度/偏离度/完成度语义复核 | ls commands/*.md grep -i review | template-copy | 新增 review.md 调用 code-reviewer 子 agent | true |
 
 ---
 
